@@ -1,0 +1,9 @@
+# 构建/运行产物
+dist/
+build/
+__pycache__/
+*.pyc
+
+# 发布包与历史版本不入库（见 GitHub Releases）
+_versions/
+*.zip

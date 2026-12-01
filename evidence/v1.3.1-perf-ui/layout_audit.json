@@ -1,0 +1,350 @@
+[
+ {
+  "tag": "full@1280x800",
+  "geo": "1280x800",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@1280x800",
+  "geo": "1280x800",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@1280x800",
+  "geo": "1280x800",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "1228x579",
+  "inner_req": "765x539",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p1@1280x800",
+  "geo": "1280x800",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "652x619",
+  "canvas_alloc": "1213x579",
+  "inner_req": "652x619",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@1280x800",
+  "geo": "1280x800",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "1228x579",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@1280x800",
+  "geo": "1280x800",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "1228x579",
+  "inner_req": "750x450",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "full@1120x680",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@1120x680",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@1120x680",
+  "geo": "1120x680",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "1053x459",
+  "inner_req": "765x539",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p1@1120x680",
+  "geo": "1120x680",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "652x619",
+  "canvas_alloc": "1053x459",
+  "inner_req": "652x619",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@1120x680",
+  "geo": "1120x680",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "1068x459",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@1120x680",
+  "geo": "1120x680",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "1068x459",
+  "inner_req": "750x450",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "full@880x640",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@880x640",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@880x640",
+  "geo": "880x640",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "813x419",
+  "inner_req": "765x539",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p1@880x640",
+  "geo": "880x640",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "652x619",
+  "canvas_alloc": "813x419",
+  "inner_req": "652x619",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@880x640",
+  "geo": "880x640",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "828x419",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@880x640",
+  "geo": "880x640",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "813x419",
+  "inner_req": "750x450",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "full@760x560",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@760x560",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@760x560",
+  "geo": "760x560",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "693x339",
+  "inner_req": "765x539",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p1@760x560",
+  "geo": "760x560",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "559x679",
+  "canvas_alloc": "693x339",
+  "inner_req": "559x679",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@760x560",
+  "geo": "760x560",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "708x339",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@760x560",
+  "geo": "760x560",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "693x339",
+  "inner_req": "750x450",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "full@1366x700",
+  "geo": "1366x700",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@1366x700",
+  "geo": "1366x700",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@1366x700",
+  "geo": "1366x700",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "1299x479",
+  "inner_req": "765x539",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p1@1366x700",
+  "geo": "1366x700",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "652x619",
+  "canvas_alloc": "1299x479",
+  "inner_req": "652x619",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@1366x700",
+  "geo": "1366x700",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "1314x479",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@1366x700",
+  "geo": "1366x700",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "1314x479",
+  "inner_req": "750x450",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "full@1024x600",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "full+adv@1024x600",
+  "geo": "1120x680",
+  "req": "1282x943",
+  "clipped": [],
+  "offscreen": []
+ },
+ {
+  "tag": "simple@p0@1024x600",
+  "geo": "1024x600",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "765x539",
+  "canvas_alloc": "957x379",
+  "inner_req": "765x539",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p1@1024x600",
+  "geo": "1024x600",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "652x619",
+  "canvas_alloc": "957x379",
+  "inner_req": "652x619",
+  "scrollbar_shown": true
+ },
+ {
+  "tag": "simple@p2@1024x600",
+  "geo": "1024x600",
+  "req": "466x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "628x250",
+  "canvas_alloc": "972x379",
+  "inner_req": "628x250",
+  "scrollbar_shown": false
+ },
+ {
+  "tag": "simple@p3@1024x600",
+  "geo": "1024x600",
+  "req": "510x485",
+  "clipped": [],
+  "offscreen": [],
+  "page_req": "750x450",
+  "canvas_alloc": "957x379",
+  "inner_req": "750x450",
+  "scrollbar_shown": true
+ }
+]

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-RAW vs R3D NE 数据头总纲</title><style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin:0; background:#f6f7f8; color:#1b1b1b;
+  font:15px/1.65 "Segoe UI","Microsoft YaHei",system-ui,sans-serif; }
+.wrap { max-width:1120px; margin:0 auto; padding:28px 20px 90px; }
+header { background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:24px 28px; }
+h1 { margin:0 0 6px; font-size:26px; }
+h2 { margin:34px 0 10px; font-size:20px; border-left:4px solid #1f4e9c; padding-left:10px; }
+h3 { margin:22px 0 8px; font-size:16px; color:#1f2937; }
+p { margin:8px 0; }
+blockquote { margin:16px 0; padding:12px 16px; background:#fff8e6; border:1px solid #f0d58c;
+  border-radius:10px; color:#5a4500; font-size:13.5px; }
+blockquote p { margin:4px 0; }
+code { background:#f2f3f5; padding:1px 5px; border-radius:5px; font-size:12.8px;
+  font-family:Consolas,"Cascadia Mono",monospace; }
+pre { background:#0f172a; color:#e5e7eb; padding:14px 16px; border-radius:10px; overflow:auto; }
+pre code { background:none; color:inherit; padding:0; }
+.table-wrap { overflow:auto; margin:12px 0; border:1px solid #e5e7eb; border-radius:10px; }
+table { width:100%; border-collapse:collapse; background:#fff; font-size:13.2px; }
+th,td { padding:8px 10px; border-bottom:1px solid #eee; text-align:left; vertical-align:top; }
+th { background:#f3f5f7; position:sticky; top:0; }
+tr:last-child td { border-bottom:none; }
+tr:nth-child(even) td { background:#fafbfc; }
+ul,ol { margin:8px 0 8px 22px; }
+li { margin:3px 0; }
+a { color:#1f4e9c; text-decoration:none; }
+.toc { margin:16px 0 0; background:#fff; border:1px solid #e5e7eb; border-radius:10px; padding:12px 18px; font-size:13.5px; }
+.toc ol { margin:6px 0 0 18px; }
+.toc li { margin:2px 0; }
+footer { margin-top:40px; color:#777; font-size:12.5px; }
+</style></head>
+<body><div class="wrap">
+<header><h1>N-RAW vs R3D NE 数据头总纲</h1>
+<p style="color:#555;margin:2px 0 0">ZR Ver.01.01（非 C1.10）· 一页看懂所有数据头参数差异与影响</p>
+<nav class="toc"><b>目录</b><ol><li><a href="#0-一分钟速查表">0. 一分钟速查表</a></li><li><a href="#1-文件级头-容器">1. 文件级头（容器）</a></li><li><a href="#2-每帧头结构-两格式同构">2. 每帧头结构（两格式同构）</a></li><li><a href="#3-nrmt-字段逐个说">3. NRMT 字段逐个说</a></li><li><a href="#4-修改实验速查-同域单变量">4. 修改实验速查（同域单变量）</a></li><li><a href="#5-不能得出的结论-常见误读">5. 不能得出的结论（常见误读）</a></li><li><a href="#6-脚本与矩阵">6. 脚本与矩阵</a></li><li><a href="#7-证据索引-本包内">7. 证据索引（本包内）</a></li></ol></nav>
+</header>
+<h1 id="n-raw-vs-r3d-ne-数据头总纲-zr-ver-01-01-一页看懂">N-RAW vs R3D NE 数据头总纲（ZR Ver.01.01，一页看懂）</h1>
+<blockquote>
+<p>口径（用户 2026-11-23 硬约束）：<strong>禁止 Log 与 SDR/显示域直接对比</strong>。本文所有“画面影响”均来自<strong>同一读取器、同一 fourcc、同一传递曲线</strong>内的同域单变量实验；跨路径只登记为“路径/传递曲线差”，不是色彩结论。</p>
+<p>样本层：<strong>ZR Ver.01.01（非 C1.10）</strong>；读取器行为不作机内证据。</p>
+</blockquote>
+<h2 id="0-一分钟速查表">0. 一分钟速查表</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>参数</th><th>R3D NE</th><th>N-RAW</th><th>谁消费</th><th>改它会怎样（同域）</th><th>级</th></tr></thead><tbody>
+<tr><td><strong>fourcc</strong>（stsd 条目）</td><td><code>NR3D</code></td><td><code>NRAW</code></td><td>读取器</td><td><strong>切解码路径</strong>：Nikon RAW/12-bit/Rec.709(Scene) ↔ RED/16-bit/Project；画面 100% 变但只算路径差</td><td><code>[A 读取器]/[B]</code></td></tr>
+<tr><td><code>0x01900005</code></td><td>4×s32 q20 分段</td><td>同版式、不同值</td><td><strong>仅 N-RAW</strong>（Resolve）</td><td>近全幅<strong>空间重映射</strong>（98.95% 像素、亮度均值几乎不变）；R3D bit-identical</td><td><code>[A]</code>/语义<code>[C]</code></td></tr>
+<tr><td><code>0x01900006</code></td><td>5×f32</td><td>同版式</td><td><strong>仅 N-RAW</strong></td><td><strong>tone/高光</strong>（92.94% 像素、max|Δ|≈1331；暗部基本不动）</td><td><code>[A]</code>/语义<code>[C]</code></td></tr>
+<tr><td><code>0x01900008</code></td><td>2×f32</td><td>同版式</td><td><strong>仅 N-RAW</strong></td><td><strong>噪声/抖动</strong>（96.59% 像素、mean|Δ|≈17、corr≈0）</td><td><code>[A]</code>/语义<code>[C]</code></td></tr>
+<tr><td><code>0x01900009</code></td><td>1.572266 / 1.259766</td><td><strong>同值</strong></td><td><strong>两格式</strong></td><td><strong>R/B 白平衡增益</strong>（全幅乘性，G 反向补偿）</td><td><code>[A]</code>/cam_mul<code>[B]</code></td></tr>
+<tr><td><code>0x0190000B</code></td><td><code>4,4,4,4</code></td><td><code>6,6,4,4</code></td><td><strong>两格式</strong></td><td><strong>解码/几何描述符</strong>：Resolve Nikon 路径原生有效分辨率随值变；RED 路径 NEV 载荷改 <code>4444/4646</code>→常量场、<code>0000</code>→失败</td><td><code>[A]</code>/语义<code>[C]</code></td></tr>
+<tr><td><code>0x01900011</code></td><td><code>216ff0ce</code>（ISO200）</td><td><code>28c2f0ce</code>（ISO220/250）</td><td><strong>两格式</strong></td><td><strong>全局乘性增益</strong>（逐通道同比例、corr 0.9999）；随 ISO 取值变</td><td><code>[A]</code>/语义<code>[C]</code></td></tr>
+<tr><td><code>0x01900012</code></td><td>矩阵 A</td><td>矩阵 B（ZR/Z6III）/ C（Z8）</td><td><strong>两格式</strong></td><td><strong>3×3 相机颜色矩阵</strong>：中性轴同、G/B 串色不同；同域换矩阵=小幅色彩倾向</td><td><code>[A]</code>/矩阵<code>[B]</code></td></tr>
+<tr><td><code>0x0200523D</code></td><td>非零（3 种体）</td><td>Ver.01.01 全零</td><td><strong>均不消费</strong>（Resolve）</td><td>无画面变化（bit-identical）</td><td><code>[A 负]</code></td></tr>
+<tr><td>MakerNote <code>0x0045</code> 前两位</td><td><code>4,4</code></td><td><code>6,4</code></td><td><strong>均不消费</strong></td><td>无画面变化（bit-identical）</td><td><code>[A 负]</code></td></tr>
+<tr><td><code>0x003D</code>（MakerNote）</td><td><code>1008×4</code></td><td><code>1008×4</code></td><td>帧头声明</td><td>黑电平声明<strong>无格式差</strong>；Resolve 不消费（改 0/2016 输出不变）</td><td><code>[A]/[A 负]</code></td></tr>
+<tr><td>几何（<code>0x01100100/101</code>）</td><td>4040×2276（可见 4032×2268）</td><td>6060×3410（可见 6048×3402）</td><td>解码</td><td>实际几何/采样不同（<strong>拍摄参数</strong>，非字段消费）</td><td><code>[A]</code></td></tr>
+<tr><td>NCTG tone 串</td><td><code>RWGLOG3G10</code></td><td><code>RICH TONE PORTRAIT</code></td><td>解码路径</td><td>决定读取器默认传递曲线（色调差的主来源）</td><td><code>[A 文件]</code></td></tr>
+</tbody></table></div>
+<h2 id="1-文件级头-容器">1. 文件级头（容器）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>项</th><th>R3D NE</th><th>N-RAW</th><th>说明</th></tr></thead><tbody>
+<tr><td>容器</td><td>ISO-BMFF <code>ftypniko</code></td><td>同</td><td>品牌同为 <code>niko</code></td></tr>
+<tr><td>视频条目 fourcc</td><td><code>NR3D</code></td><td><code>NRAW</code></td><td><strong>唯一切换路径的 2 B</strong></td></tr>
+<tr><td>帧数/时长</td><td>429 / 7.157 s</td><td>246 / 4.104 s</td><td>样本表 <code>stsz/co64</code></td></tr>
+<tr><td>每帧样本</td><td>3,449,344 B</td><td>7,750,656 B</td><td>均 ≈12-bit、≈4:1</td></tr>
+<tr><td>可见 / coded</td><td>4032×2268 / 4040×2276</td><td>6048×3402 / 6060×3410</td><td>4K vs 6K</td></tr>
+<tr><td>NCTG tone</td><td><code>RWGLOG3G10</code></td><td><code>RICH TONE PORTRAIT</code></td><td>读取器默认色调</td></tr>
+<tr><td>NCTG ISO</td><td>200</td><td><strong>250</strong></td><td>但 NRMT <code>0x01108832</code>=<strong>220</strong> ⇒ <strong>文件内 ISO 矛盾</strong>，待勘误</td></tr>
+<tr><td>白平衡</td><td>5260 K</td><td>5260 K</td><td>与 <code>0009</code> 同值一致</td></tr>
+<tr><td>NCDT / NCHD / NCTG</td><td>有</td><td>有</td><td>每帧/文件级元数据</td></tr>
+</tbody></table></div>
+<h2 id="2-每帧头结构-两格式同构">2. 每帧头结构（两格式同构）</h2>
+<pre><code>NRAW(8 + 样本大小) + NRFM(12, &#x27;0100&#x27;) + NRFH(892) + NRTH(112) = 1024 B
+NRFH = NRHM(12) + 21×NRMT(872)
+NRMT = u32be size | &#x27;NRMT&#x27; | u32be tag | body(size−12)</code></pre>
+<ul>
+<li>21 个 NRMT <strong>同集/同序/同长</strong>（无逐记录 padding；size 有 17/15/19 等）。</li>
+<li><code>NRTH</code> 的 <code>NRTI</code>：图像载荷 = 样本−1024（逐帧成立）；<code>NRTA</code> 80 B 全零。</li>
+<li><strong>无格式专用 NRMT</strong>；格式差在“字段值”和“读取器路径”，不在版式。</li>
+</ul>
+<h2 id="3-nrmt-字段逐个说">3. NRMT 字段逐个说</h2>
+<h3 id="3-1-身份-拍摄参数-不参与-格式消费">3.1 身份/拍摄参数（不参与“格式消费”）</h3>
+<ul>
+<li><code>0x01100100/101</code>：coded 宽高（R3D 4040×2276 / NEV 6060×3410）。</li>
+<li><code>0x01100102</code>：两格式都 <code>14</code>（语义 <code>[C]</code>，<strong>不要</strong>当位深证明）。</li>
+<li><code>0x01100112</code>：两格式都 <code>1</code>。</li>
+<li><code>0x0110829A/9D/920A</code>：0.02 s / 8.0 / 24.0（同镜头同参数）。</li>
+<li><code>0x01108832</code>：ISO（R3D 200 / NEV 220；与 NCTG 250 冲突）。</li>
+<li><code>0x01109204</code>：0；<code>0x0110A302</code>：两格式同常量。</li>
+</ul>
+<h3 id="3-2-会被读取器消费-影响画面的字段">3.2 会被读取器消费、影响画面的字段</h3>
+<div class="table-wrap"><table>
+<thead><tr><th>字段</th><th>影响部位</th><th>关键数字（同域）</th></tr></thead><tbody>
+<tr><td><code>0005</code></td><td><strong>空间/几何</strong></td><td>N-RAW：±Δ 各改 98.95%/98.93% 像素、max|Δ|≈6×10⁴、luma 均值 ≤0.005；R3D：0 像素</td></tr>
+<tr><td><code>0006</code></td><td><strong>色调/高光</strong></td><td>N-RAW：92.94%/92.97% 像素、max|Δ|≈1331、mean≈72；R3D：0</td></tr>
+<tr><td><code>0008</code></td><td><strong>噪声/抖动</strong></td><td>N-RAW：96.59%/96.60% 像素、mean|Δ|≈17、corr≈0；R3D：0</td></tr>
+<tr><td><code>0009</code></td><td><strong>白平衡（R/B 增益）</strong></td><td>两格式都消费；R3D 换 NEV 值→×0.9011/0.9053/0.9013；NEV 换 R3D 值→×1.1066/1.1017/1.1063</td></tr>
+<tr><td><code>000B</code></td><td><strong>解码/几何</strong></td><td>Resolve Nikon 路径原生有效分辨率随值变（6048→6052/6050/6060；4032→4028/4030/4040）；RED 路径 NEV 载荷 <code>4444/4646</code>→常量场、<code>0000</code>→失败；R3D 载荷 <code>4646</code>→bit-identical、<code>6644</code>→小结构变</td></tr>
+<tr><td><code>0011</code></td><td><strong>全局曝光/增益</strong></td><td>两格式都消费、纯乘性；<code>0.90</code>/<code>1.10</code>/<code>1.22</code> 随路径与 ISO；<strong>不是中灰曲线</strong></td></tr>
+<tr><td><code>0012</code></td><td><strong>颜色矩阵</strong></td><td>两格式都消费；同域换矩阵 mean|Δ| 142–187、corr 0.9998；矩阵域 <code>‖P−I‖=0.275</code>、中性轴同、G/B 串色</td></tr>
+</tbody></table></div>
+<h3 id="3-3-不被消费-元数据">3.3 不被消费 / 元数据</h3>
+<ul>
+<li><code>0x0200523D</code>（65 B）：R3D 非零 3 体、NEV 全零；<strong>Resolve 不消费</strong>（bit-identical）；与 <code>0005</code> 分段共变，语义 <code>[C]</code>。</li>
+<li>MakerNote <code>0x0045</code> 前两位：<code>4,4</code> vs <code>6,4</code>；<strong>不消费</strong>（bit-identical）。</li>
+<li>MakerNote <code>0x003D</code>：<code>1008×4</code> 每帧，两格式一致；Resolve 不消费（改值输出不变）。</li>
+<li><code>0x0190000D=15</code>、<code>0x01900010=5260</code>、<code>0x01109204=0</code> 等：未观察到画面影响。</li>
+</ul>
+<h2 id="4-修改实验速查-同域单变量">4. 修改实验速查（同域单变量）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>你改什么</th><th>会发生什么</th><th>不要误读成</th></tr></thead><tbody>
+<tr><td>fourcc <code>NRAW↔NR3D</code></td><td>读取器切路径（Nikon↔RED）；画面大改</td><td>色彩/画质差（只算路径/传递曲线差）</td></tr>
+<tr><td><code>000B</code> → 对方值（NEV 载荷）</td><td>RED 路径<strong>常量场/塌陷</strong>；Resolve Nikon 路径<strong>几何变</strong></td><td>“更肉/更软”</td></tr>
+<tr><td><code>000B</code> → <code>0000</code></td><td>解码失败/挂起</td><td>有效配置</td></tr>
+<tr><td><code>0011</code> ±</td><td>全局等比增亮/变暗（含中灰）</td><td>中灰标定/曲线</td></tr>
+<tr><td><code>0012</code> 换矩阵</td><td>小幅色彩倾向（中性不变、G/B 串色）</td><td>头号色彩差来源</td></tr>
+<tr><td><code>0045</code> 前两位</td><td>无变化（bit-identical）</td><td>影响几何</td></tr>
+<tr><td><code>023D</code> 置零/换体</td><td>无变化（bit-identical）</td><td>读取器开关</td></tr>
+</tbody></table></div>
+<h2 id="5-不能得出的结论-常见误读">5. 不能得出的结论（常见误读）</h2>
+<ol>
+<li><strong>R3D 比 N-RAW 更蓝/更暖</strong>：跨 Log/SDR，无效；只能在同域/线性比。</li>
+<li><strong><code>0011</code> = ISO 0.3 档</strong>：<code>0011</code> 是增益字段，随时间/路径不同；t73 的 ±0.5 档跨域，撤回。</li>
+<li><strong><code>000B</code> 4,4,4,4 更肉</strong>：没观察到变软；REDline 是解坏、Resolve 是改几何。</li>
+<li><strong><code>0012</code> 换矩阵后“应该一样”</strong>：Q 是校正矩阵，写进字段会二次变换；字段法写 A/D 才对。</li>
+<li><strong>R3D 暗部更好 = 多一档给暗部</strong>：<code>0011</code> 不是曲线；更强候选是 <strong>R3D 4K = 6K 1.5× 超采样</strong>（噪声平均）。</li>
+</ol>
+<h2 id="6-脚本与矩阵">6. 脚本与矩阵</h2>
+<ul>
+<li><code>tools/nev2r3d_matrix.py</code>：fourcc + <code>0012</code>；默认 <code>--matrix-mode r3dne</code>（源 B→写 A；源 C→写 D = A·B⁻¹·C），另有 <code>komodo</code>（B→KOM_ZR、C→KOM_Z9）与 <code>custom</code>（预设 / 37 B hex）。</li>
+<li>矩阵：A=R3D（ZR）、B=N-RAW（ZR/Z6III）、C=N-RAW（Z8/Z9/Z5 II）；</li>
+</ul>
+<p><code>D = A·B⁻¹·C</code>（Z8 应有 R3D 矩阵）≈A（<code>max|Δ|=0.0148</code>）。</p>
+<ul>
+<li><strong>Q=A·C⁻¹ 是后期校正矩阵，不写入 0012</strong>。</li>
+</ul>
+<h2 id="7-证据索引-本包内">7. 证据索引（本包内）</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>主题</th><th>位置</th></tr></thead><tbody>
+<tr><td>帧头/NRMT 结构、逐帧值</td><td><code>new-zr-meta/NRMT-PARSE.md</code>、<code>nrrmt.json/csv</code></td></tr>
+<tr><td>Resolve 字段消费</td><td><code>t72/T72-AB-REMAINING-FIELDS.md</code></td></tr>
+<tr><td>REDline 真/伪 R3D</td><td><code>t75/T75-REDLINE-SPOOF.md</code>、<code>T75-Z8-SPOOF.md</code></td></tr>
+<tr><td>同素材强改字段（25 clip）</td><td><code>t76/T76-SAME-DOMAIN-FIELDS.md</code></td></tr>
+<tr><td>跨机型矩阵/清晰度/假设</td><td><code>cross-model/</code></td></tr>
+<tr><td>域审计（同域/撤回）</td><td><code>REANALYSIS-20261123.md</code></td></tr>
+<tr><td>汇总报告/可视化</td><td><code>CLOSURE-C110-20261122-v3.md</code>、<code>VISUAL-REPORT.html</code></td></tr>
+</tbody></table></div>
+<footer>源文档：DATA-HEADER-GUIDE.md；口径：禁止 Log 与 SDR 直接对比；读取器行为不作机内证据。</footer>
+</div></body></html>

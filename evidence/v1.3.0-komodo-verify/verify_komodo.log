@@ -1,0 +1,92 @@
+=== 1. 模式表四项 ===
+  [PASS] 模式 = none/r3dne/komodo/custom
+  [PASS] GUI 复用同一张表
+  [PASS] 旧码 auto 已不在表里
+  [PASS] 旧码 a 已不在表里
+  [PASS] 旧码 d 已不在表里
+=== 2. 目标表自洽 ===
+  [PASS] r3dne 覆盖 B/C/A
+  [PASS] komodo 覆盖 B/C/A
+  [PASS] r3dne: B->A(原厂)
+  [PASS] r3dne: C->D(原厂)
+  [PASS] A_NORM 行和=1
+  [PASS] D_NORM 行和=1
+  [PASS] komodo: B->KOM_ZR
+  [PASS] komodo: C->KOM_Z9
+  [PASS] D = A·B⁻¹·C 自洽
+  [PASS] KOM_ZR_MAT 行和=1
+  [PASS] KOM_Z9_MAT 行和=1
+=== 3. 2 模式 × 3 源矩阵全对照 ===
+  [PASS] r3dne/B 写对矩阵
+  [PASS] r3dne/B label 带档位
+  [PASS] r3dne/B 文案正确
+  [PASS] r3dne/C 写对矩阵
+  [PASS] r3dne/C label 带档位
+  [PASS] r3dne/C 文案正确
+  [PASS] r3dne/A 写对矩阵
+  [PASS] r3dne/A label 带档位
+  [PASS] r3dne/A 文案正确
+  [PASS] komodo/B 写对矩阵
+  [PASS] komodo/B label 带档位
+  [PASS] komodo/B 文案正确
+  [PASS] komodo/C 写对矩阵
+  [PASS] komodo/C label 带档位
+  [PASS] komodo/C 文案正确
+  [PASS] komodo/A 写对矩阵
+  [PASS] komodo/A label 带档位
+  [PASS] komodo/A 文案正确
+=== 4. 预设库 CRUD ===
+  [PASS] 内置五条（无校准组）：基准+四倾向
+  [PASS] 基准预设写 KOM 折中基础
+  [PASS] KOM_BASE = ZR/Z9 逐元素平均
+  [PASS] 橙/青/绿/素彩 = 倾向 × KOM_BASE
+  [PASS] 浓色真偏暖：暖色 R/B 上升
+  [PASS] 淡色真偏冷：暖色 R/B 下降
+  [PASS] 素彩 body = STYLE_MATS['soft']
+  [PASS] 新增用户预设
+  [PASS] 能从磁盘读回
+  [PASS] 按名字找到
+  [PASS] 重名被拒
+  [PASS] 非法 body 被拒
+  [PASS] 空名被拒
+  [PASS] 内置不可改
+  [PASS] 内置不可删
+=== 5. 预设导入导出 ===
+  [PASS] 导出含内置+自建
+  [PASS] 导入回来新增 1 条、内置跳过 5
+=== 6. CLI 拒绝旧参数 ===
+  [PASS] --matrix-mode auto 被拒
+  [PASS] --matrix-mode a 被拒
+  [PASS] --matrix-mode d 被拒
+  [PASS] custom 缺参数被拒
+  [PASS] 非 custom 传 --preset 被拒
+  [PASS] 找不到预设被拒
+=== 7. CLI 正跑四模式 ===
+  [PASS] --matrix-mode none 退出码 0
+  [PASS] --matrix-mode r3dne 退出码 0
+  [PASS] --matrix-mode komodo 退出码 0
+  [PASS] custom+预设 退出码 0
+  [PASS] custom 预设写的就是该预设的 body
+=== 8. GUI 自检 + 回显回读 ===
+  [PASS] SELFTEST OK
+  [PASS] 状态栏[r3dne] 有回显
+  [PASS] 状态栏[komodo] 有回显
+  [PASS] 状态栏[none] 有回显
+  [PASS] 状态栏[custom] 有回显
+  [PASS] r3dne 回显说「还原 R3D NE」
+  [PASS] komodo 回显说「贴近 Komodo」
+=== 9. GUI 端到端 komodo ===
+  [PASS] GUI CLI 退出码 0
+  [PASS] 全部 69 帧命中目标 body
+=== 8b. 大文件 SHA 分块读 ===
+  [PASS] 分块 SHA == 全读 SHA（含跨块）
+  [PASS] 默认不生成 SHA（跳过全文件读）
+  [PASS] 开启后 SHA 正确
+=== 9. 小助手第四张卡（自定义预设）===
+  [PASS] 小助手有四张卡
+  [PASS] 第四卡是自定义预设
+  [PASS] 预设下拉列出全部内置
+  [PASS] 默认未选自定义时下拉禁用
+  [PASS] 选自定义卡后下拉可用
+
+=== 结果：PASS 79 / FAIL 0 ===

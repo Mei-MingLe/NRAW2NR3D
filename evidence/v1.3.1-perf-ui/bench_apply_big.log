@@ -1,0 +1,9 @@
+样本 D:\Tool\破解\CEVA\_probe\素材对比\export\probe_domain\probe.R3D  2909.0 MB  rounds=1
+
+--- sha_list=关 ---
+v1.3.0: min=2.733s median=2.733s all=2.733
+v1.3.1: min=1.816s median=1.816s all=1.816
+
+--- sha_list=开 ---
+v1.3.0: min=4.833s median=4.833s all=4.833
+v1.3.1: min=4.186s median=4.186s all=4.186

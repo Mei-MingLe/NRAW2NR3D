@@ -1,0 +1,38 @@
+full@1280x800              geo=1280x800   req=1282x943    clip=0  off=0 
+full+adv@1280x800          geo=1280x800   req=1282x943    clip=0  off=0 
+simple@p0@1280x800         geo=1280x800   req=466x485     clip=0  off=0  page=765x539   canvas=1228x579  inner=765x539   sb=-
+simple@p1@1280x800         geo=1280x800   req=466x485     clip=0  off=0  page=652x619   canvas=1213x579  inner=652x619   sb=Y
+simple@p2@1280x800         geo=1280x800   req=466x485     clip=0  off=0  page=628x250   canvas=1228x579  inner=628x250   sb=-
+simple@p3@1280x800         geo=1280x800   req=510x485     clip=0  off=0  page=750x450   canvas=1228x579  inner=750x450   sb=-
+full@1120x680              geo=1120x680   req=1282x943    clip=0  off=0 
+full+adv@1120x680          geo=1120x680   req=1282x943    clip=0  off=0 
+simple@p0@1120x680         geo=1120x680   req=466x485     clip=0  off=0  page=765x539   canvas=1053x459  inner=765x539   sb=Y
+simple@p1@1120x680         geo=1120x680   req=466x485     clip=0  off=0  page=652x619   canvas=1053x459  inner=652x619   sb=Y
+simple@p2@1120x680         geo=1120x680   req=466x485     clip=0  off=0  page=628x250   canvas=1068x459  inner=628x250   sb=-
+simple@p3@1120x680         geo=1120x680   req=510x485     clip=0  off=0  page=750x450   canvas=1068x459  inner=750x450   sb=-
+full@880x640               geo=1120x680   req=1282x943    clip=0  off=0 
+full+adv@880x640           geo=1120x680   req=1282x943    clip=0  off=0 
+simple@p0@880x640          geo=880x640    req=466x485     clip=0  off=0  page=765x539   canvas=813x419   inner=765x539   sb=Y
+simple@p1@880x640          geo=880x640    req=466x485     clip=0  off=0  page=652x619   canvas=813x419   inner=652x619   sb=Y
+simple@p2@880x640          geo=880x640    req=466x485     clip=0  off=0  page=628x250   canvas=828x419   inner=628x250   sb=-
+simple@p3@880x640          geo=880x640    req=510x485     clip=0  off=0  page=750x450   canvas=813x419   inner=750x450   sb=Y
+full@760x560               geo=1120x680   req=1282x943    clip=0  off=0 
+full+adv@760x560           geo=1120x680   req=1282x943    clip=0  off=0 
+simple@p0@760x560          geo=760x560    req=466x485     clip=0  off=0  page=765x539   canvas=693x339   inner=765x539   sb=Y
+simple@p1@760x560          geo=760x560    req=466x485     clip=0  off=0  page=559x679   canvas=693x339   inner=559x679   sb=Y
+simple@p2@760x560          geo=760x560    req=466x485     clip=0  off=0  page=628x250   canvas=708x339   inner=628x250   sb=-
+simple@p3@760x560          geo=760x560    req=510x485     clip=0  off=0  page=750x450   canvas=693x339   inner=750x450   sb=Y
+full@1366x700              geo=1366x700   req=1282x943    clip=0  off=0 
+full+adv@1366x700          geo=1366x700   req=1282x943    clip=0  off=0 
+simple@p0@1366x700         geo=1366x700   req=466x485     clip=0  off=0  page=765x539   canvas=1299x479  inner=765x539   sb=Y
+simple@p1@1366x700         geo=1366x700   req=466x485     clip=0  off=0  page=652x619   canvas=1299x479  inner=652x619   sb=Y
+simple@p2@1366x700         geo=1366x700   req=466x485     clip=0  off=0  page=628x250   canvas=1314x479  inner=628x250   sb=-
+simple@p3@1366x700         geo=1366x700   req=510x485     clip=0  off=0  page=750x450   canvas=1314x479  inner=750x450   sb=-
+full@1024x600              geo=1120x680   req=1282x943    clip=0  off=0 
+full+adv@1024x600          geo=1120x680   req=1282x943    clip=0  off=0 
+simple@p0@1024x600         geo=1024x600   req=466x485     clip=0  off=0  page=765x539   canvas=957x379   inner=765x539   sb=Y
+simple@p1@1024x600         geo=1024x600   req=466x485     clip=0  off=0  page=652x619   canvas=957x379   inner=652x619   sb=Y
+simple@p2@1024x600         geo=1024x600   req=466x485     clip=0  off=0  page=628x250   canvas=972x379   inner=628x250   sb=-
+simple@p3@1024x600         geo=1024x600   req=510x485     clip=0  off=0  page=750x450   canvas=957x379   inner=750x450   sb=Y
+
+总计：36 个界面状态，裁切/越界 0 处

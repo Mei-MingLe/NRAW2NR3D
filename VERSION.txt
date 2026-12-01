@@ -1,0 +1,202 @@
+NRAW2NR3D v1.3.2
+date: 2026-12-01
+platform: Windows 10/11, Python 3.9+  |  免安装 exe 包需另行构建（见 README）
+deps: stdlib; Pillow optional (embedded preview)
+font: HarmonyOS Sans SC (fallback Microsoft YaHei / Segoe UI)
+entry: dist/NEV转R3D小助手.exe | dist/NEV转R3D完整版.exe | 启动GUI.bat | 启动_简单版.bat | python tools/nev2r3d_gui.py
+本轮修订（v1.3.2 · 2026-12-01 · 文案澄清）：
+- CHG 勾选框文案：改数据头为 NR3D →「改格式标识 fourcc 为 NR3D（打开是灰片；不影响矩阵）」
+- CHG 状态栏第一行：R3D NE / N-RAW 数据头 →「…格式（fourcc=NR3D / NRAW）」
+- CHG 小助手：做法卡「改成 NR3D 数据头」→「改成 NR3D 格式」；
+  另两张卡的「不改数据头」→「不改格式标识」；文件列表实际格式显示「NR3D 格式（灰片）」
+- NEW「字段说明」窗顶部加层级说明：fourcc 在容器 stsd，NRMT 字段（含矩阵）在每帧 1024 B 头
+- DOC README / MATRIX-GUIDE / DATA-HEADER-GUIDE / 使用说明.txt 同步分层口径
+- 字节逻辑零改动：产物与 v1.3.1 逐字节相同；本版只动文案与文档
+本轮修订（v1.3.1 · 2026-12-01 晚 · 性能 / 界面 / 快捷预设口径）：
+- PERF 大素材转换：2.9 GB / 393 帧样本 apply_file 2.73s → 1.82s（sha 关，−33%）；
+  开 SHA 4.83s → 4.19s。GUI 默认不再勾 SHA256SUMS（与 v1.3.0「哈希默认不算」口径对齐），
+  默认路径下 4.83s → 1.82s（−62%）
+- PERF 每帧 37 B 矩阵由逐字节 seek/write 改为按连续块一次写（nev2r3d_matrix.apply_patches）
+- PERF 产物自检合并 fourcc_state + identity_text 为一次 box walk（probe_identity）
+- PERF 图库懒加载：一次只建 120 张卡，余量点「再显示…」加载；add_dir 不再全量解码缩略图
+- PERF 状态栏回显：源矩阵档位按 mtime/size 缓存，多选抽查前 64 个，重复触发不再重算
+- UI 小助手：正文改为可滚动容器，任何一步在小窗口都不裁内容；文字统一 wraplength 换行
+- UI 小助手：窗口尺寸按屏幕可用区计算（不再出现窗口高于屏幕），最小 760×520
+- UI 完整版：去掉写死的 minsize(1280,800)，改为不超屏；正文/日志按权重一起让位
+- UI 完整版：输出区拆成三行（后缀/覆盖、数据头、快捷预设），MakerNote 拆两行，
+  自定义字段窄窗口自动退回一列 —— 布局审计 0 处裁切
+- FIX 快捷预设「还原 R3D NE」「贴近 Komodo」不再改「改数据头为 NR3D」勾选：
+  用户没勾就不勾，勾着也不动（原先一律勾上 → 打开灰片）
+- FIX 退出时取消 after 定时器（跑马灯/轮询），不再往 stderr 刷 invalid command name
+- NEW 补回 启动GUI.bat / 启动_简单版.bat（修复 v1.2.0 小助手启动器路径断行的问题）
+- 验证：157 项断言 0 失败（verify_v131 41 + ui_smoke 37 + komodo 回归 79）
+本轮修订（2026-12-01 傍晚 · 用户定三分工）：
+- DECIDE 三层语义定死：还原 R3D NE 写原厂值（保留 −0.069 刻意偏移，由 as-shot WB 补偿）；
+  贴近 Komodo 行和=1 追求准确（实测 ΔE 2.45→1.97）；自定义在 KOM 中性基础上做轻微倾向
+- BREAK 自定义预设基础从「裸倾向矩阵／归一 A」改为 KOM_BASE = mean(KOM_ZR_MAT, KOM_Z9_MAT)
+  （对 ZR/Z63 与 Z8/Z9 都不偏的保守折中）；暖/冷/柔 = 倾向 × KOM_BASE，行和仍=1、灰轴仍中性。
+  原因：原来选「暖一点」写入接近单位阵，把 Komodo 实测拟合整个丢掉 → 画面偏色
+- NEW 内置预设 3 条 -> 4 条：中性 / 暖一点 / 冷一点 / 微柔
+- CHG 文档结论纠正：原「CCM 行和必须=1，A 违反约束是错误」是错的——
+  A/B/C/D 四套灰轴完全一致说明是刻意设计；归一化不是默认，而是对照预设
+本轮修订（2026-12-01 傍晚 · 暖冷反转修正 + 更名）：
+- FIX 暖/冷方向反了：旧矩阵 B 行是 [0,0,1]（蓝通道没动），「暖」让暖色 R/B 下降 = 偏冷。
+  新版橙调/青调直接动 B 通道（R/B ±12~15%），实测方向校正；灰轴仍锁死
+- NEW 新增「绿调」（绿叶 G +0.007、饱和 +0.4%）
+- BREAK 预设更名：暖一点->橙调 / 冷一点->青调 / 微柔->淡彩；内置 4 -> 5 条（中性+橙/青/绿/淡彩）
+  原因：白平衡锁死后白点不动，「冷暖」= 色温概念在物理上不存在，名字按色相取才自洽
+- 验证：108 项断言 0 失败（verify 71 + ui_smoke 37）
+本轮修订（2026-12-01 傍晚 · 预设更名第二次，矩阵零改动）：
+- BREAK 五套预设按真实行为更名（矩阵/body/key 全部不动，只改显示名和 note）：
+  中性->基准 / 橙调->浓色 / 青调->淡色 / 绿调->增艳 / 淡彩->素彩
+- 原因：用户看色卡发现「橙调比青调更青」。根因是双极矩阵的语义被色相名字误导——
+  「橙调」拉开 R-B 会让暖色更橙、蓝色更青（双极），不是整幅画往橙偏
+- 新命名规则：「色」= 色差强弱（浓/淡），「彩」= 饱和度（素彩），两套不混
+- 增艳的真名对应：其实只让冷色(蓝绿)饱和 +0.6%，暖色几乎不动
+- 验证：108 项断言 0 失败（verify 71 + ui_smoke 37）
+本轮修订（2026-12-01 傍晚 · 小助手加自定义预设卡）：
+- NEW 向导版第 4 张卡「用自定义预设」：卡内下拉列出五套内置 + 自建预设，
+  与完整版共用同一套预设库（存一次两边都能用）；选中卡时下拉才可用
+- CHG 小助手做法 3 -> 4；报告写明用了哪套预设；自检输出 modes=4
+- BREAK 自定义卡写 matrix_mode=custom 且直接带 matrix_body（与完整版一致，自包含）
+- FIX 测试里 `combobox["state"]` 返回 Tcl index 对象而非 str，断言必须 str() 后再比
+- 验证：113 项断言 0 失败（verify 76 + ui_smoke 37）；小助手真转 69 帧全中 KOM_BASE
+本轮修订（2026-12-01 晚 · 大素材内存优化）：
+- FIX 哈希默认不算（用户建议）：原来 apply_file 无条件 hashlib.sha256(open(dst).read())，
+  即使 GUI 的「生成 SHA256SUMS」开关关着、CLI 没给 --sha，也白读一遍全文件并把整个产物读进内存
+  （121MB 素材峰值 121MB，GB 级换页/OOM）—— 这就是「大素材性能差劲」的根因
+- 改为按 opts.sha_list 开关：默认跳过（sha256_dst=""）；开启才用 4MB 分块算，峰值内存恒定 4MB
+- 日志里 sha= 改条件显示；SHA256SUMS 只在开启时写（原有行为不变）
+- 说明：复制+改头本身就是现有逻辑（copyfile -> 逐字节 seek/write -> 校验），没改；
+  sample_offsets 按 box size 稀疏跳转，非全文件扫；转换在线程里跑，GUI 不卡
+- 验证：116 项断言 0 失败（verify 79 + ui_smoke 37）
+components:
+- 向导版 tools/nev2r3d_simple.py v1.1.1（四步；正文可滚动、小窗口不裁内容）
+- 完整版 tools/nev2r3d_gui.py v1.3.2
+- CLI tools/nev2r3d_matrix.py v1.3.1（FIT_TARGETS 表驱动 + 补丁块写）
+- 预设库 tools/nr_presets.py（可命名、可长期保存、可导入导出）
+- 字段字典 tools/nr_fields.py
+changes (v1.3.0，相对 v1.2.0):
+- BREAK 矩阵下拉 6 项 -> 4 项：不改写 / 自动·拟合 R3D NE / 自动·拟合 Komodo R3D / 自定义
+  合并掉旧 auto 与 d（二者写出的字节本来就完全相同，只差日志标签）
+- BREAK CLI 移除 auto/a/d，不做兼容映射（直接报错）；旧 a 的能力保留为内置预设「ZR 原生 A（强制）」
+- NEW FIT_TARGETS 表驱动：mode -> {源档位 -> 矩阵}，加一种拟合目标只加一行
+  GUI 下拉 / CLI 参数 / 状态栏回显 / 日志 label 全部从这张表长出来
+- NEW Komodo 色彩拟合：按源矩阵分支，源≈B(ZR/Z63) -> KOM_ZR_MAT；源≈C(Z8/Z9/Z5II) -> KOM_Z9_MAT
+  拟合来源：DELIVERABLES/20261201_素材对比_颜色矩阵_FINAL_20261201_110624 §4.3.5（头空间端到端）
+  实测（曝光对齐后 ΔE vs Komodo）：ZR 2.45 -> 1.97；Z9 4.04 -> 2.40
+  注：Z8 与 Z9 的 C 矩阵逐字节相同，Z8 落 KOM_Z9_MAT 属外推，回显/日志/报告一律标 UNVERIFIED
+- NEW 自定义预设库 tools/nr_presets.py：内置两条只读 + 用户可命名自建，可写备注、可删改
+  存放 %APPDATA%/NRAW2NR3D/presets.json（非 Windows 用 ~/.config/），支持导入导出
+  重名、非法 37 B body 均拒绝；写盘用临时文件 + rename，避免写一半留残
+- NEW MATRIX-GUIDE.md：颜色矩阵操作说明（37 字节结构、四种改法、保存/迁移、报错对照、
+  以及给 AI 的 YAML 机器可读摘要）
+- NEW 3×3 矩阵编辑器：九宫格填数 + 行和实时校验 + 「从文件读…」+「用这套」/「存为预设…」
+  **内嵌展开，不弹窗**；保存预设也改成面板内一行输入（不再连弹两次对话框）
+- CHG 所有次级窗口（预设管理/字段说明/说明窗/看图）统一居中于父窗口，
+  父窗口未上屏时退化为屏幕居中
+- CHG 矩阵下拉文案精简（「自动 · 拟合 Komodo R3D」→「拟合 Komodo」）并允许横向拉伸，
+  避免容器变窄时文字被裁成「看起来是空的」
+- CHG custom 区四块（预设 / hex / 九宫格 / 保存行）统一由 reflow 重排，收起时不留孤岛
+- FIX **还原矩阵归一化**（关键）：A 行和 0.9504/1.0000/1.0891 违反 CCM「行和必须=1」约束，
+  导致灰轴 R-B = -0.069（8-bit 18 个码值）—— 这才是「颜色偏离大」的根因，与风格无关。
+  现在还原写的是逐行归一化的 A'/D'，灰轴严格 (0.5,0.5,0.5)
+- CHG 风格改为三套**颜色倾向**（不是色温）：暖一点（色相 +0.9°）/ 冷一点（-1.3°）/ 微柔（饱和 -3.6%）
+  全部行和=1，灰卡纹丝不动。概念澄清：白平衡锁死后「冷暖」物理上不存在（冷暖=白点偏移），
+  能做的是让彩色整体往某色相旋转；真要调色温请回相机改白平衡
+- CHG 数据头开关：标签由 `fourcc NRAW→NR3D` 改为「改数据头为 NR3D（勾了打开是灰片）」，
+  **默认由勾选改为不勾**（勾了会灰片，不该是默认）；状态栏不再被「后缀与头不一致」的长警告顶掉，
+  该警告只在勾了改头却配错后缀时出现；快捷预设按钮文案与下拉统一并给出可见边框
+- BREAK 删除两条校准预设（ZR 原生 A / Z8-Z5II 对照）：还原机型差异是模式「还原 R3D NE」
+  的职责（按文件头源机型自动分支），预设里再放固定的等于同一功能两个入口，
+  还会误用（C 源选「ZR 原生 A」= 主动放弃校准）
+- CHG 模式文案：r3dne「拟合 R3D NE」-> 「还原 R3D NE」；komodo「拟合 Komodo」-> 「贴近 Komodo」
+  （Komodo 是拟合别人的机器，说「贴近」不说「还原」）
+- NEW 内置预设只剩三套保守风格：微暖 / 微冷 / 微柔
+  风格三套按保守尺度定：色温位移仅 ±0.008（8-bit 约 2 个码值），柔和 det 0.801（饱和 -4%）
+  设计要点：行和=1 的矩阵不会让中性灰偏色，所以色温组三行和故意不等（暖 = 灰轴偏红），
+  柔和组保持行和=1（灰轴不动）。风格预设是绝对矩阵，不叠在校准上
+  —— A 本身灰轴 (0.475,0.500,0.545) 自带冷偏，叠加会吃掉暖
+- NEW 拖入文件：两个界面都支持把 .NEV/.R3D/.NEF 拖进窗口（文件夹会递归找），
+  依赖可选的 tkinterdnd2；没装就只是不能拖，其余功能不受影响。exe 已内置
+- FIX 非「自定义」模式下预设行仍显示：创建时无条件 pack 过一次，而状态没变化时不重排，
+  那次 pack 一直留着。改为创建不 pack、每次按状态重排（此前测试只看标志位，故假绿）
+- NEW 输出命名模板支持 {matrix}：设成 {stem}_{matrix} 就得到 VED_3894_Komodo_R3D.R3D，
+  从文件名能看出用了哪套矩阵；未知占位符不再抛 KeyError（改 replace 填充）
+- NEW 保存预设时预填建议名（当前预设名 + 副本，重名自动加序号），不必从空白开始想
+- NEW 目录即矩阵：程序目录下的 matrices/ 启动自动读取（名字=文件名，只进内存不进库）
+  预设管理里另有「扫描文件夹…」可指到任意目录；同名加「（目录）」后缀
+- NEW 预设与 hex 互斥：下拉末项「（手动填 37B hex…）」选中后才展开 hex 行
+- NEW 实况回显：状态栏第二行随素材与档位实时刷新，统一说「拟合谁」，不暴露 A/B/C/D
+  多选异源写「混合源（N 个）」；自定义模式不看源，没选素材也能直接报预设名
+- FIX v1.3 草稿曾把 KOM_* 常量追加在 sys.exit() 之后且零引用（死代码）；本版移到模块顶部并接入
+- FIX GUI 内部版本号由 1.1.9 升到 1.3.0（v1.2.0 包内未升，属历史遗留）
+- FIX 预设下拉原先没绑 trace，换预设时回显不刷新
+- FIX 点输入框出现系统蓝：Entry/Combobox/Text/Listbox 选中色统一为主题色，关 exportselection
+- FIX 按钮点完留焦点蓝边：TButton focuscolor 与底色同色
+- FIX「另存为/管理」像纯文字：新增 Mini.TButton（浅底+实边框+按下凹陷）
+- FIX 样式顺序：theme_use("clam") 原排在样式配置之后，会重置整张表（连带 Ghost 失效）
+- FIX _log 在日志控件建好前调用会 AttributeError；改为暂存 + 建好后补写
+- FIX 自定义块两行标签宽度不一导致输入框不对齐；改用 grid + 统一标签宽度
+- FIX mode 为空/未识别时会走到 fit_body KeyError；opts() 前统一兜底回落 r3dne
+- FIX custom 缺配置、hex 非法、指向已删预设，原先要跑到转换才报错；改为开跑前拦下
+- FIX 目录临时预设只在 GUI 缓存里，转换时按名字查库查不到；Opts 改为直接携带 matrix_body
+- 基线取自 NRAW2NR3D_v1.2.0_20261124.zip（含 simple 向导 + nr_fields），非旧 v1.0 目录
+- 向导版固定 matrix_mode=r3dne（不看源、按源机型选）；要 Komodo 拟合请走完整版/CLI
+验证 (v1.3.0):
+- 101 项断言，0 失败：四模式 x 三源矩阵全对照、预设库 CRUD/导入导出、CLI 拒绝旧参数、
+  GUI 显隐/互斥/内嵌切换、3x3 编辑器、内嵌保存行、目录矩阵扫描、命名模板、回显文案回读、端到端转换
+- 真实样本 VED_3894.NEV（C 源）69 帧 0012 全部命中目标 body，fourcc=NR3D
+- B 源分支用构造样本（0012 改写为 B_MAT）验证，69 帧全部正确
+
+--- v1.2.0 变更（本版基线，2026-11-24）---
+- NEW 第二个启动器：启动_简单版.bat / .command，四步向导，不出现 fourcc/矩阵/hex
+- 向导两个做法都改后缀为 .R3D：① 改成 NR3D 数据头（打开是灰片）② 自动拟合色彩（打开不是灰片，默认）
+- 更正口径：数据头是 NR3D，不是「R3D NE 文件」；灰片来源于 R3D NE 默认 RWG+Log3G10 曲线
+- NEW tools/build_exe.py + 免安装 exe 包：PyInstaller 打包，目标机不需装 Python
+  （NEV转R3D小助手.exe 12.0 MB / NEV转R3D完整版.exe 30.0 MB）
+- 向导自带「转换报告.txt」：大白话记录每个文件的产物格式（回读自检，不看开关）
+- 向导自检支持 NEV2R3D_SIMPLE_SELFTEST=1 / _OUT / _CONVERT，用于 exe 打包验收
+- FIX 向导：外部传入的输出目录不再被「自动填充」覆盖
+
+--- 历史变更（v1.1.9 及更早）---
+- macOS support: separate package with 启动GUI.command launcher (python3 + tkinter preflight)
+- fonts: macOS uses PingFang SC / Hiragino Sans GB / Helvetica Neue; mono SF Mono / Menlo / Monaco
+- trackpad & wheel: Windows treats ±120 per notch (3 lines), macOS treats ±1 directly
+- "delete originals" on macOS uses Finder delete -> Trash (recoverable); Windows keeps SHFileOperation
+- 布局不再抖动：提示行固定 2 行高；日志区固定高度；切换高级选项不再挤动其它控件
+- 设置区改为独立滚动容器：窗口小或展开高级时出现纵向滚动条，控件不再被裁掉
+- 最小窗口 1280x800；提示行 wraplength 随列宽自适应，窄窗不横向溢出
+- 「字段说明」移到「高级选项」同一行，避免窄窗时被挤出面板
+- 字体统一：HarmonyOS Sans SC（回退 微软雅黑 UI / Segoe UI），命名字体 TkDefaultFont/TkTextFont/TkFixedFont 一并改写
+- 字号整体上调一档（8/9/10/12/18 -> 9/10/11/13/19），等宽字体仅用于 hex 与日志
+- 控件尺寸统一：ttk Button/Combobox/Entry/Checkbutton 统一 padding 与字号，输入框加高
+- 0x01900012（37 B）独占一行，长 hex 不再挤在小框里
+- 状态栏改为定宽跑马灯：超出宽度自动循环滚动，不再被截断，也不挤压进度条
+- 默认窗口 1600x1200（按屏幕 92%/90% 收，最小 1100x720），启动即居中
+- 日志面板加高（row weight 1，最小 150px），不再被压成一条
+- 字段说明按钮移到预设行内，不再飘在最右侧
+- 新增 Z5 II（NIKON Z5_2）：实测其 0012 与 Z8 逐字节相同，属同一条 N-RAW 色彩链，无需新矩阵
+- 矩阵项与预设标注改为 D = A·B⁻¹·C（Z8 / Z5 II 校准）；预设按钮改为 Z8/Z5II 适配 R3D
+- 实测 Z5 II 素材转换：产物 IdentifyFile=4（R3D NE），0012 写入 D，解码正常
+- 颜色矩阵下拉改为「谁的矩阵」：不写 / 自动按源机型 / A = R3D NE（ZR 原生）/ D = A·B⁻¹·C（Z8 校准）/ 自定义 hex
+- 日志与 dry-run 报告显示矩阵人话名，不再只给字母
+- CLI --matrix 同时接受中文名
+- 字段说明新增「颜色矩阵：字母对应谁的矩阵」一节
+- 高级选项每个字段加「?」按钮：含义 / 官方键 / 消费性 / 风险 / 格式 / 实测示例
+- 高级选项加「取当前值」：直接从选中素材读该字段实际载荷，填进输入框再改
+- 字段说明表补「格式 + 示例」列（示例取自 Z8 N-RAW 样本帧 0）
+- MakerNote 0x0045 加独立说明（a,b,W,H 填法与示例）
+- FIX: 同名输出不再静默失败；未勾选覆盖时自动加序号 -1/-2…（此前会抛「输出已存在」，一个字节都没写）
+- FIX: 转换结束给出 成功/失败 计数并弹窗；失败项直接列出文件名与原因
+- FIX: 日志 [ERR]/[!]/[ok] 分色显示，状态栏按结果变色
+- 扩展名与 fourcc 不一致的提示改为「信息」而非「告警」（只改后缀+矩阵是允许的用法）
+- 开始转换前的格式确认改为每次会话只问一次
+- CLI 新增 --on-exists unique|error|overwrite（默认 unique）
+- decoupled: extension / fourcc / matrix are three independent axes; presets no longer override later edits
+- real-time consistency warning (.R3D + NRAW) with confirm before apply
+- output self-check: parses produced stsd fourcc and reports identity (same verdict as RED SDK IdentifyFile)
+- hard verify: expected NR3D vs actual NRAW now fails instead of passing
+- new tools/nr_fields.py: field dictionary (official RMD_* key, who consumes it, effect, risk level)
+- new CLI: --probe (identify only), --dump-fields
+- removed 288 lines of dead UI code (_build / _build_v2 / _snap / _restore)
