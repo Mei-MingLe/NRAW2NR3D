@@ -172,6 +172,8 @@ A：源码可运行（`python3 tools/nev2r3d_gui.py`），但未提供 mac 打�
 - [MATRIX-GUIDE.md](MATRIX-GUIDE.md) —— 37 B 矩阵结构、四种改法、预设保存与迁移、报错对照
 - [DATA-HEADER-GUIDE.md](DATA-HEADER-GUIDE.md) —— 每帧 1024 B 头与 NRMT 字段
 - [docs/FULL-GUIDE-zh.md](docs/FULL-GUIDE-zh.md) —— 完整说明、逐版本变更与历史口径
+- [docs/reports/z9-nraw2nr3d-firstframe/](docs/reports/z9-nraw2nr3d-firstframe/) —— Z9 三矩阵首帧对比：
+  KOM_Z9 对 Komodo 的 ΔE `4.04 → 2.40` 独立复现（色彩分析补充）
 
 版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 

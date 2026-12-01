@@ -1,0 +1,7 @@
+{"step": "redline", "tag": "C", "src": "DSC_9319.R3D", "rc": 3221225477, "ok": true, "seconds": 5.5, "size": 230045348, "stderr_tail": "2-01-21-56-25-242]<1bcc> Export Summary: FPS: 0.36 Decode Factor: -nan(ind) (Max: 0) Estimated Decode Transfer Rate: 0.00MB/s\n\n[12-01-21-56-25-256]<1bcc> Batch Job Complete: C Duration: 00:00:02.784\n\n", "t": "21:56:25"}
+{"step": "lut3d", "tag": "C", "rc": 0, "ok": true, "size": 51799237, "stderr_tail": "", "t": "21:56:31"}
+{"step": "redline", "tag": "D", "src": "DSC_9319-A.R3D", "rc": 3221225477, "ok": true, "seconds": 1.9, "size": 230045348, "stderr_tail": "2-01-21-56-33-688]<7160> Export Summary: FPS: 1.14 Decode Factor: -nan(ind) (Max: 0) Estimated Decode Transfer Rate: 0.00MB/s\n\n[12-01-21-56-33-698]<7160> Batch Job Complete: D Duration: 00:00:00.891\n\n", "t": "21:56:33"}
+{"step": "lut3d", "tag": "D", "rc": 0, "ok": true, "size": 52218854, "stderr_tail": "", "t": "21:56:37"}
+{"step": "redline", "tag": "KZ9", "src": "DSC_9319-B.R3D", "rc": 3221225477, "ok": true, "seconds": 1.9, "size": 230045348, "stderr_tail": "01-21-56-39-705]<2438> Export Summary: FPS: 1.14 Decode Factor: -nan(ind) (Max: 0) Estimated Decode Transfer Rate: 0.00MB/s\n\n[12-01-21-56-39-714]<2438> Batch Job Complete: KZ9 Duration: 00:00:00.887\n\n", "t": "21:56:39"}
+{"step": "lut3d", "tag": "KZ9", "rc": 0, "ok": true, "size": 49386813, "stderr_tail": "", "t": "21:56:43"}
+{"step": "done", "all_ok": true, "t": "21:56:43"}

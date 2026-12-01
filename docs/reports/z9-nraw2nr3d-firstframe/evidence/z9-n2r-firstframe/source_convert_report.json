@@ -1,0 +1,18 @@
+[
+ {
+  "src": "E:/BaiduNetdiskDownload/素材对比/Z9/DSC_9319.NEV",
+  "frames": 387,
+  "sample_size": 14424576,
+  "nraw_entries": 1,
+  "matrix_label": "komodo/C",
+  "matrix_name": "贴近 Komodo —— 用 Z8/Z9/Z5II 那套（仅 Z9 实测，Z8 外推 UNVERIFIED）",
+  "matrix_body": "003f176c8b3e65aee63e3c9eed3e8624dd3f437b4abcd1b717bd0adababe409d493f9c6a7f",
+  "changes": 11610,
+  "dst": "E:/BaiduNetdiskDownload/素材对比/Z9/NRAW2NR3D\\DSC_9319-B.R3D",
+  "fourcc_out": "NRAW",
+  "identity": "N-RAW (.NEV) [NRAW]（含 音频 PCM）",
+  "warning": "后缀 .R3D、内部仍是 N-RAW（fourcc=NRAW）。读取器按 fourcc 走 N-RAW 路径（等价 SDK IdentifyFile=3），扩展名只影响文件名。若这就是你要的，忽略即可。",
+  "verify_bad": 0,
+  "sha256_dst": "21ce20c76f5a2f5a5301495af6771f146e06c66b9ecbabf8420c5897b72d68ac"
+ }
+]

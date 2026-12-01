@@ -1,0 +1,20 @@
+{
+ "C": {
+  "src": "DSC_9319.R3D",
+  "desc": "Z9 N-RAW 原矩阵 C",
+  "tif": true,
+  "png": true
+ },
+ "D": {
+  "src": "DSC_9319-A.R3D",
+  "desc": "D = A·B⁻¹·C（Z9 改后）",
+  "tif": true,
+  "png": true
+ },
+ "KZ9": {
+  "src": "DSC_9319-B.R3D",
+  "desc": "KOM_Z9（Komodo 头空间拟合）",
+  "tif": true,
+  "png": true
+ }
+}

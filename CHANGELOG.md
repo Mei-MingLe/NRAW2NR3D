@@ -12,6 +12,8 @@
 - 致谢：Bilibili UP 主 **摄影师游烨** 提供 24 色卡拍摄素材；
   **Xinmiao Zhao**（[NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)）
   就 N-RAW / R3D 容器与元数据问题交流。
+- 新增色彩分析补充报告 [docs/reports/z9-nraw2nr3d-firstframe/](docs/reports/z9-nraw2nr3d-firstframe/)：
+  Z9 三矩阵首帧对比，独立复现 KOM_Z9 对 Komodo `4.04 → 2.40`。
 
 ### Changed
 
