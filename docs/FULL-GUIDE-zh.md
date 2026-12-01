@@ -488,8 +488,6 @@ macOS 侧的平台适配：字体自动选 `PingFang SC` / `Menlo`；触控板�
 - `tools/README.md` — 工具说明（含向导版与自封装说明）
 - `MATRIX-GUIDE.md` — **颜色矩阵操作说明**（给人也给 AI：结构、改法、保存、迁移、报错对照）
 - `DATA-HEADER-GUIDE.html/.md` — 数据头结构总纲（每帧 1024 B 头 + 容器 fourcc 的分层说明）
-- `gui-preview.png` / `-hei.png` / `-adv.png` / `-fields.png` — 完整版界面预览（1280×800，v1.3.1 实际布局）
-- `simple-preview.png` — 向导版第 2 步（做法选择）预览（1040×860）
 - `evidence/v1.3.0-komodo-verify/` — 上轮验证（108 项断言）
 - `evidence/v1.3.1-perf-ui/` — 性能基准、布局审计、快捷预设口径、端到端（157 项断言）
 - `evidence/v1.3.2-wording/` — 本轮文案分层验证 + 与 v1.3.1 的字节对照（15 项断言）
