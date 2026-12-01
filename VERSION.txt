@@ -1,9 +1,15 @@
-NRAW2NR3D v1.3.2
+NRAW2NR3D v1.3.3
 date: 2026-12-01
 platform: Windows 10/11, Python 3.9+  |  免安装 exe 包需另行构建（见 README）
 deps: stdlib; Pillow optional (embedded preview)
 font: HarmonyOS Sans SC (fallback Microsoft YaHei / Segoe UI)
 entry: dist/NEV转R3D小助手.exe | dist/NEV转R3D完整版.exe | 启动GUI.bat | 启动_简单版.bat | python tools/nev2r3d_gui.py
+本轮修订（v1.3.3 · 2026-12-01 · 许可与致谢）：
+- NEW 采用 GNU GPL v3.0（SPDX: GPL-3.0）；包内新增 LICENSE 全文
+- NEW README 增加「致谢」与「许可」两节
+- 致谢：Bilibili UP 主 摄影师游烨 提供 24 色卡拍摄素材；
+  Xinmiao Zhao（NikonFirmwarePatch 作者）就 N-RAW / R3D 容器与元数据问题交流
+- GUI v1.3.3 / 向导 v1.1.2（仅版本号随包更新；字节逻辑零改动）
 本轮修订（v1.3.2 · 2026-12-01 · 文案澄清）：
 - CHG 勾选框文案：改数据头为 NR3D →「改格式标识 fourcc 为 NR3D（打开是灰片；不影响矩阵）」
 - CHG 状态栏第一行：R3D NE / N-RAW 数据头 →「…格式（fourcc=NR3D / NRAW）」
@@ -71,8 +77,8 @@ entry: dist/NEV转R3D小助手.exe | dist/NEV转R3D完整版.exe | 启动GUI.bat
   sample_offsets 按 box size 稀疏跳转，非全文件扫；转换在线程里跑，GUI 不卡
 - 验证：116 项断言 0 失败（verify 79 + ui_smoke 37）
 components:
-- 向导版 tools/nev2r3d_simple.py v1.1.1（四步；正文可滚动、小窗口不裁内容）
-- 完整版 tools/nev2r3d_gui.py v1.3.2
+- 向导版 tools/nev2r3d_simple.py v1.1.2（四步；正文可滚动、小窗口不裁内容）
+- 完整版 tools/nev2r3d_gui.py v1.3.3
 - CLI tools/nev2r3d_matrix.py v1.3.1（FIT_TARGETS 表驱动 + 补丁块写）
 - 预设库 tools/nr_presets.py（可命名、可长期保存、可导入导出）
 - 字段字典 tools/nr_fields.py

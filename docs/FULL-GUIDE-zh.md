@@ -1,17 +1,21 @@
-# NRAW2NR3D 完整说明（v1.3.2）
+# NRAW2NR3D 完整说明（v1.3.3）
 
 > 这是完整手册与逐版本变更记录的快照，内容比根目录 [README](../README.md) 更细；
 > 日常使用看根 README 与 [MATRIX-GUIDE](../MATRIX-GUIDE.md) 即可。
 
 N-RAW（`.NEV`）→ R3D NE（`NR3D`）批量头改写工具：改格式标识（fourcc）、写颜色矩阵、写方向、命名与校验。
 
-- 版本：**v1.3.2**（2026-12-01）
+- 版本：**v1.3.3**（2026-12-01）
 - 平台：Windows 10/11，Python 3.9+（自带 tkinter）
 - 依赖：标准库；**内嵌预览需 Pillow**（可选，未装不影响转换）
 - 字体：HarmonyOS Sans SC（缺失回退微软雅黑/Segoe UI）
+- 许可：**GNU GPL v3.0**（见 `LICENSE`）
 
-> 本仓库只放源码、说明与验证证据；**免安装 exe 与可直接解压的 zip 在右侧 Releases**
-> （`NRAW2NR3D Windows 版 1.3.2`）。仓库里不含 `dist/`、`_versions/` 与历史二进制。
+## v1.3.3 变更（许可与致谢）
+
+- 采用 GNU GPL v3.0（SPDX: `GPL-3.0`），包内新增 `LICENSE` 全文；
+- README 增加「致谢」与「许可」两节（见文末）；
+- 仅版本号随包更新（GUI v1.3.3 / 向导 v1.1.2），**字节逻辑零改动**。
 
 ## v1.3.2 变更（文案澄清：矩阵在帧头，fourcc 在容器）
 
@@ -540,3 +544,16 @@ macOS 侧的平台适配：字体自动选 `PingFang SC` / `Menlo`；触控板�
 - 两个 zip 解压后 `SHA256SUMS` 全部匹配；源码包直接跑自检 rc=0；
   exe 包两个程序自检通过（含 dnd=True）。
 - **未验证**：macOS 真机（本机 Windows）；向导 mac 分支只做了代码级降级。
+
+## 致谢
+
+- 感谢 Bilibili UP 主 **摄影师游烨** 提供 24 色卡拍摄素材
+  （[Bilibili 空间](https://space.bilibili.com/382607735)），用于颜色矩阵拟合与 ΔE 对比。
+- 感谢 **Xinmiao Zhao** 在 N-RAW / R3D 容器与元数据问题上的交流与启发
+  （[NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)）。
+
+## 许可
+
+本项目采用 [GNU General Public License v3.0](../LICENSE)（SPDX: `GPL-3.0`）。
+可自由使用、修改、分发；分发衍生作品时须同样以 GPL-3.0 开源。
+GPL-3.0 允许商业使用，不限制他人收费分发。

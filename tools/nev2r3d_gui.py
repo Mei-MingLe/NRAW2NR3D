@@ -60,7 +60,7 @@ ORIENTS = {
 EXIF_ORIENT = {"0": 1, "90": 6, "180": 3, "270": 8}
 
 CUSTOM = {0x0190000B: 5, 0x01900011: 7, 0x01900012: 37, 0x01900009: 9, 0x0200523D: 65}
-VERSION = "1.3.2"
+VERSION = "1.3.3"
 IS_MAC = sys.platform == "darwin"
 
 # 颜色矩阵口径：直接吃 base 里的表，GUI 不再自己维护一份

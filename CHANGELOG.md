@@ -3,6 +3,20 @@
 本项目采用语义化版本 `MAJOR.MINOR.PATCH`。只记录用户可见的变化；完整说明见
 [docs/FULL-GUIDE-zh.md](docs/FULL-GUIDE-zh.md)。
 
+## 1.3.3 — 2026-12-01
+
+### Added
+
+- 采用 **GNU GPL v3.0**（SPDX: `GPL-3.0`），新增 [`LICENSE`](LICENSE) 全文；
+  README 增加「许可」与「致谢」两节。
+- 致谢：Bilibili UP 主 **摄影师游烨** 提供 24 色卡拍摄素材；
+  **Xinmiao Zhao**（[NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)）
+  就 N-RAW / R3D 容器与元数据问题交流。
+
+### Changed
+
+- 仅版本号随包更新（GUI 1.3.3 / 向导 1.1.2）；字节逻辑零改动。
+
 ## 1.3.2 — 2026-12-01
 
 ### Changed

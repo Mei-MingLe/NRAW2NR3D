@@ -66,8 +66,8 @@ def main():
         return dst
 
     print("=== 1. 版本与默认口径 ===")
-    check("GUI 版本 = 1.3.2", gui.VERSION == "1.3.2", gui.VERSION)
-    check("小助手版本 = 1.1.1", sm.VERSION == "1.1.1", sm.VERSION)
+    check("GUI 版本 = 1.3.3", gui.VERSION == "1.3.3", gui.VERSION)
+    check("小助手版本 = 1.1.2", sm.VERSION == "1.1.2", sm.VERSION)
 
     print("=== 2. 窗口尺寸不超屏 ===")
     screens = [(1024, 600), (1280, 720), (1366, 768), (1440, 900),

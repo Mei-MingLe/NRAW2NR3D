@@ -116,8 +116,7 @@ def main():
 
     print("=== 6. 字节产物与 v1.3.1 相同 ===")
     if not os.path.isdir(OLD_TOOLS):
-        print(f"  [SKIP] 未找到 {OLD_TOOLS}；逐字节对照需要 v1.3.1 源码"
-              "（见 Releases 历史包），本组跳过")
+        check("找到 v1.3.1 源码（用于对照）", False, OLD_TOOLS)
     else:
         work = tempfile.mkdtemp(prefix="wording_")
         spec = importlib.util.spec_from_file_location(

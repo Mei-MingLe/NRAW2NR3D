@@ -3,10 +3,11 @@
 把 Nikon N-RAW（`.NEV`）的副本改写为 R3D NE（`NR3D`）容器：改**格式标识 fourcc**、写**每帧颜色矩阵**、
 方向与命名，并逐帧回读校验。原素材始终只读。
 
-- 版本：**1.3.2**（2026-12-01）
+- 版本：**1.3.3**（2026-12-01）
 - 平台：Windows 10/11；源码运行需 Python 3.9+（自带 tkinter）
 - 验证：172 项断言 0 失败（其中 2 项是与 1.3.1 的逐字节对照）+ 布局审计 0 裁切（见 [`evidence/`](evidence/)）
-- 发布包：[Releases](https://github.com/Mei-MingLe/NRAW2NR3D/releases/tag/NRAW2NR3D-win-v1.3.2)
+- 许可：**GNU GPL v3.0**（见 [`LICENSE`](LICENSE)）
+- 发布包：[Releases](https://github.com/Mei-MingLe/NRAW2NR3D/releases/tag/NRAW2NR3D-win-v1.3.3)
 
 > 本仓库只放源码、文档与验证证据；**免安装 exe 与源码 zip 在 Releases**。
 > 仓库不含 `dist/`、历史二进制与 `_versions/`。
@@ -22,14 +23,14 @@
 
 ## 下载
 
-到 [Releases](https://github.com/Mei-MingLe/NRAW2NR3D/releases/tag/NRAW2NR3D-win-v1.3.2) 下载，**不用装 Python**：
+到 [Releases](https://github.com/Mei-MingLe/NRAW2NR3D/releases/tag/NRAW2NR3D-win-v1.3.3) 下载，**不用装 Python**：
 
 | 资产 | 对应界面 | 说明 |
 |---|---|---|
-| `NEV2R3D-helper-1.3.2.exe` | 小助手 | 四步向导，适合第一次用 |
-| `NEV2R3D-full-1.3.2.exe` | 完整版 | 矩阵 / 方向 / 字段 / 命名 / 批量勾选 |
-| `usage-zh-1.3.2.txt` | 使用说明 | 含颜色矩阵与预设说明 |
-| `20261201_NRAW2NR3D_v1.3.2.zip` | 源码包 | 源码 + 文档 + 验证证据 |
+| `NEV2R3D-helper-1.3.3.exe` | 小助手 | 四步向导，适合第一次用 |
+| `NEV2R3D-full-1.3.3.exe` | 完整版 | 矩阵 / 方向 / 字段 / 命名 / 批量勾选 |
+| `usage-zh-1.3.3.txt` | 使用说明 | 含颜色矩阵与预设说明 |
+| `20261201_NRAW2NR3D_v1.3.3.zip` | 源码包 | 源码 + 文档 + 验证证据 |
 
 > GitHub 资产名只能用 ASCII，所以 exe 文件名是英文；下载后直接双击，程序界面仍是中文。
 > 首次运行 Windows 可能提示「未知发布者」→ 更多信息 → 仍要运行。
@@ -38,7 +39,7 @@
 
 ### 免安装 exe
 
-1. 双击 `NEV2R3D-helper-1.3.2.exe`（小助手）或 `NEV2R3D-full-1.3.2.exe`（完整版）；
+1. 双击 `NEV2R3D-helper-1.3.3.exe`（小助手）或 `NEV2R3D-full-1.3.3.exe`（完整版）；
 2. 选素材 → 选做法 → 选输出目录 → 开始；
 3. 产物默认与原素材同目录的 `R3D输出/`（完整版为 `NRAW2NR3D/`）。
 
@@ -174,7 +175,19 @@ A：源码可运行（`python3 tools/nev2r3d_gui.py`），但未提供 mac 打�
 
 版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
+## 致谢
+
+- 感谢 Bilibili UP 主 **摄影师游烨** 提供 24 色卡拍摄素材
+  （[Bilibili 空间](https://space.bilibili.com/382607735)），用于颜色矩阵拟合与 ΔE 对比。
+- 感谢 **Xinmiao Zhao** 在 N-RAW / R3D 容器与元数据问题上的交流与启发
+  （[NikonFirmwarePatch](https://github.com/XinmiaoZhao/NikonFirmwarePatch)）。
+
+## 许可
+
+本项目采用 [GNU General Public License v3.0](LICENSE)（SPDX: `GPL-3.0`）。
+可自由使用、修改、分发；分发衍生作品时须同样以 GPL-3.0 开源。
+GPL-3.0 允许商业使用，不限制他人收费分发。
+
 ## 免责声明
 
 本工具只改写你自己素材的容器元数据，不包含任何相机固件或厂商代码；改造后的文件请自行确认授权与使用范围。
-项目未声明开源许可证，默认保留所有权利。

@@ -33,8 +33,7 @@ python evidence/v1.3.1-perf-ui/ui_smoke.py
 python evidence/v1.3.1-perf-ui/verify_komodo_regression.py --src <C 源样本>
 ```
 
-第 6 项需要同级目录存在 `../v1.3.1/tools/`（用于逐字节对照）；没有时该组打印 `[SKIP]` 并跳过，
-其余 14 项照常执行。需要做对照时从 Releases 历史包解出 v1.3.1 放在仓库同级目录。
+第 6 项需要同级目录存在 `../v1.3.1/tools/`（用于逐字节对照）；没有时会明确报 FAIL 而不是略过。
 
 ## 未覆盖
 

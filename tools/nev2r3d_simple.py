@@ -23,7 +23,7 @@ import nev2r3d_gui as core
 # 拖拽复用完整版的实现；没装 tkinterdnd2 时 core.HAVE_DND 为 False，这里跟着降级
 HAVE_DND = core.HAVE_DND
 
-VERSION = "1.1.1"
+VERSION = "1.1.2"
 T = core.T                      # 与完整版共用主题 token（同一个 dict，热切换也是它）
 
 MODE_R3D = "r3d"                # 改成 NR3D 格式标识（灰片）
