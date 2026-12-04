@@ -1,0 +1,120 @@
+{
+ "stats": {
+  "orig": {
+   "dE_vs_orig_mean": 0.0,
+   "dE_vs_orig_max": 0.0,
+   "L_mean": 35.5,
+   "L_min": 25.6,
+   "C_mean": 88.4,
+   "C_max": 110.3,
+   "adjS_median": 2.96,
+   "adjS_min": 0.4,
+   "adjS_lt1_pct": 12.5,
+   "adjS_lt2_pct": 30.6,
+   "adjH_median": 2.63
+  },
+  "D": {
+   "dE_vs_orig_mean": 7.57,
+   "dE_vs_orig_max": 10.53,
+   "L_mean": 42.9,
+   "L_min": 30.8,
+   "C_mean": 76.4,
+   "C_max": 100.0,
+   "adjS_median": 2.97,
+   "adjS_min": 1.06,
+   "adjS_lt1_pct": 0.0,
+   "adjS_lt2_pct": 15.3,
+   "adjH_median": 2.93
+  },
+  "KOM": {
+   "dE_vs_orig_mean": 15.93,
+   "dE_vs_orig_max": 20.38,
+   "L_mean": 50.6,
+   "L_min": 38.7,
+   "C_mean": 56.8,
+   "C_max": 74.8,
+   "adjS_median": 2.44,
+   "adjS_min": 1.33,
+   "adjS_lt1_pct": 0.0,
+   "adjS_lt2_pct": 19.4,
+   "adjH_median": 2.54
+  },
+  "green": {
+   "dE_vs_orig_mean": 12.61,
+   "dE_vs_orig_max": 17.04,
+   "L_mean": 47.7,
+   "L_min": 34.7,
+   "C_mean": 65.3,
+   "C_max": 86.2,
+   "adjS_median": 2.64,
+   "adjS_min": 1.23,
+   "adjS_lt1_pct": 0.0,
+   "adjS_lt2_pct": 15.3,
+   "adjH_median": 2.76
+  }
+ },
+ "pairs": {
+  "orig": [
+   1.51,
+   1.21,
+   2.05,
+   2.39,
+   3.99,
+   4.24,
+   4.4,
+   3.88
+  ],
+  "D": [
+   2.64,
+   2.19,
+   2.52,
+   2.56,
+   3.71,
+   3.27,
+   3.33,
+   2.77
+  ],
+  "KOM": [
+   3.12,
+   2.41,
+   2.31,
+   2.38,
+   3.04,
+   2.38,
+   2.37,
+   1.9
+  ],
+  "green": [
+   3.04,
+   2.36,
+   2.42,
+   2.5,
+   3.3,
+   2.78,
+   2.84,
+   2.24
+  ]
+ },
+ "S": [
+  100,
+  90,
+  85,
+  80,
+  75,
+  70,
+  65,
+  60,
+  55
+ ],
+ "H": [
+  230,
+  235,
+  240,
+  250,
+  255,
+  260,
+  265,
+  270,
+  275
+ ]
+}

@@ -1,0 +1,4 @@
+  matrix[r3dne/C] 还原 R3D NE —— Z8/Z9/Z5II 校准矩阵（D = A·B⁻¹·C，原厂未归一）
+[plan] E:\TEST-NikonZ\Nraw\Z8三种色彩对比\SDR模式.NEV: NRAW entries=1 frames=195 matrix patches=7215
+[ok] E:\TEST-NikonZ\_work_z8\r3dne\SDR模式.R3D sha=c9d4652e788d76748251d4246f1362786040f6c8915707bf8e0f212200c8933e
+SUMMARY: {'ok': 1, 'failed': 0}

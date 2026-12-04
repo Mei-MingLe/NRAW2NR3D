@@ -1,0 +1,12 @@
+{
+ "cyx_nev_vs_cyx_A": {
+  "maxdiff": 0,
+  "meandiff": 0.0,
+  "identical": true
+ },
+ "z63_nev_vs_z63_C": {
+  "maxdiff": 0,
+  "meandiff": 0.0,
+  "identical": true
+ }
+}

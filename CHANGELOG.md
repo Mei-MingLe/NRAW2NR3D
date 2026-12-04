@@ -3,6 +3,16 @@
 本项目采用语义化版本 `MAJOR.MINOR.PATCH`。只记录用户可见的变化；完整说明见
 [docs/FULL-GUIDE-zh.md](docs/FULL-GUIDE-zh.md)。
 
+## Unreleased
+
+### Added
+
+- 色彩分析报告四份，均含独立复算脚本与 SHA256SUMS：
+  - [docs/reports/z8-sdr-three-matrix/](docs/reports/z8-sdr-three-matrix/) —— Z8 SDR 三矩阵对照（−1.5 EV 主口径）
+  - [docs/reports/material-firstframe-inventory/](docs/reports/material-firstframe-inventory/) —— 全素材首帧盘点
+  - [docs/reports/ved3894-blue-gradient-four-matrix/](docs/reports/ved3894-blue-gradient-four-matrix/) —— VED3894 蓝渐变四矩阵首帧
+  - [docs/reports/nraw-ref-frame-matrix/](docs/reports/nraw-ref-frame-matrix/) —— N-RAW 帧头矩阵（0012）
+
 ## 1.3.3 — 2026-12-01
 
 ### Added

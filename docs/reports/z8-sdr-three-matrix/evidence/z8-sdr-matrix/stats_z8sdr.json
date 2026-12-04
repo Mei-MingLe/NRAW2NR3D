@@ -1,0 +1,62 @@
+{
+ "z8s_src": {
+  "label": "原片 SDR（NRAW · 矩阵 C）",
+  "L_mean": 72.6,
+  "C_mean": 14.8,
+  "blue_L": 56.7,
+  "blue_C": 15.8,
+  "green_L": 67.3,
+  "green_C": 22.9,
+  "dE_vs_z8s_src": 0.0,
+  "dEblue_vs_z8s_src": 0.0,
+  "dEgreen_vs_z8s_src": 0.0,
+  "dE_vs_z8s_C": 0.72,
+  "dEblue_vs_z8s_C": 1.14,
+  "dEgreen_vs_z8s_C": 0.62
+ },
+ "z8s_C": {
+  "label": "仅换格式（NR3D · 矩阵 C 未改）",
+  "L_mean": 72.6,
+  "C_mean": 14.7,
+  "blue_L": 56.7,
+  "blue_C": 15.8,
+  "green_L": 67.3,
+  "green_C": 22.8,
+  "dE_vs_z8s_src": 0.72,
+  "dEblue_vs_z8s_src": 1.14,
+  "dEgreen_vs_z8s_src": 0.62,
+  "dE_vs_z8s_C": 0.0,
+  "dEblue_vs_z8s_C": 0.0,
+  "dEgreen_vs_z8s_C": 0.0
+ },
+ "z8s_D": {
+  "label": "矩阵 D（还原 R3D NE）",
+  "L_mean": 72.1,
+  "C_mean": 17.1,
+  "blue_L": 57.8,
+  "blue_C": 15.4,
+  "green_L": 66.6,
+  "green_C": 26.3,
+  "dE_vs_z8s_src": 1.95,
+  "dEblue_vs_z8s_src": 2.59,
+  "dEgreen_vs_z8s_src": 2.11,
+  "dE_vs_z8s_C": 1.87,
+  "dEblue_vs_z8s_C": 2.32,
+  "dEgreen_vs_z8s_C": 2.06
+ },
+ "z8s_K": {
+  "label": "矩阵 KOM_Z9（贴近 Komodo）",
+  "L_mean": 71.6,
+  "C_mean": 14.2,
+  "blue_L": 58.5,
+  "blue_C": 13.1,
+  "green_L": 65.6,
+  "green_C": 21.8,
+  "dE_vs_z8s_src": 1.92,
+  "dEblue_vs_z8s_src": 3.44,
+  "dEgreen_vs_z8s_src": 2.21,
+  "dE_vs_z8s_C": 1.82,
+  "dEblue_vs_z8s_C": 3.27,
+  "dEgreen_vs_z8s_C": 2.13
+ }
+}

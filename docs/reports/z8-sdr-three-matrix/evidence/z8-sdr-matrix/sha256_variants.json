@@ -1,0 +1,22 @@
+[
+ {
+  "file": "E:\\TEST-NikonZ\\Nraw\\Z8三种色彩对比\\SDR模式.NEV",
+  "bytes": 354921984,
+  "sha256": "3fc4753acbd9c00589cb9bb84b48b8a45fbc1bc073f4638157f8ef60e10e7edd"
+ },
+ {
+  "file": "E:\\TEST-NikonZ\\Nraw\\Z8三种色彩对比\\NRAW2NR3D\\SDR模式_C.R3D",
+  "bytes": 354921984,
+  "sha256": "93a535872dd3b0bab17d8349919383c9da095791d4a29b1adadbb37e2b31694f"
+ },
+ {
+  "file": "E:\\TEST-NikonZ\\Nraw\\Z8三种色彩对比\\NRAW2NR3D\\SDR模式_D.R3D",
+  "bytes": 354921984,
+  "sha256": "c9d4652e788d76748251d4246f1362786040f6c8915707bf8e0f212200c8933e"
+ },
+ {
+  "file": "E:\\TEST-NikonZ\\Nraw\\Z8三种色彩对比\\NRAW2NR3D\\SDR模式_KOM9.R3D",
+  "bytes": 354921984,
+  "sha256": "9a6650761cd9601d90a0a2fa65ba393ed64da3904f7f4b394cda4f3b89d8a76b"
+ }
+]

@@ -1,0 +1,148 @@
+{
+ "CYX_ZR_雾霾城市": {
+  "cyx_native": {
+   "label": "原生 R3D NE（4032）",
+   "px": 9144576,
+   "blue_ratio": 1.0,
+   "L_mean": 59.1,
+   "C_mean": 13.4,
+   "blue_L_mean": 32.7,
+   "blue_C_mean": 23.7,
+   "dE_mean": 0.0,
+   "dE_blue": 0.0,
+   "dE_p95": 0.0,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "cyx_nev": {
+   "label": "N-RAW 原厂 C（6048→缩放）",
+   "px": 9144576,
+   "blue_ratio": 1.0,
+   "L_mean": 56.7,
+   "C_mean": 11.6,
+   "blue_L_mean": 28.7,
+   "blue_C_mean": 6.6,
+   "dE_mean": 9.4,
+   "dE_blue": 22.48,
+   "dE_p95": 31.74,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "cyx_A": {
+   "label": "N-RAW + D（A 口径）",
+   "px": 9144576,
+   "blue_ratio": 1.0,
+   "L_mean": 56.7,
+   "C_mean": 11.6,
+   "blue_L_mean": 28.7,
+   "blue_C_mean": 6.6,
+   "dE_mean": 9.4,
+   "dE_blue": 22.48,
+   "dE_p95": 31.74,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "cyx_B": {
+   "label": "NR3D + KOM_Z9（B 口径）",
+   "px": 9144576,
+   "blue_ratio": 1.0,
+   "L_mean": 56.6,
+   "C_mean": 12.5,
+   "blue_L_mean": 28.9,
+   "blue_C_mean": 6.7,
+   "dE_mean": 9.42,
+   "dE_blue": 22.44,
+   "dE_p95": 31.86,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  }
+ },
+ "Z63_碰碰车": {
+  "z63_nev": {
+   "label": "N-RAW 原厂 C",
+   "px": 9144576,
+   "blue_ratio": 0.6,
+   "L_mean": 63.7,
+   "C_mean": 15.1,
+   "blue_L_mean": 58.9,
+   "blue_C_mean": 27.7,
+   "dE_mean": 0.0,
+   "dE_blue": 0.0,
+   "dE_p95": 0.0,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "z63_C": {
+   "label": "改后缀 NR3D（矩阵仍是 C）",
+   "px": 9144576,
+   "blue_ratio": 0.6,
+   "L_mean": 63.7,
+   "C_mean": 15.1,
+   "blue_L_mean": 58.9,
+   "blue_C_mean": 27.7,
+   "dE_mean": 0.0,
+   "dE_blue": 0.0,
+   "dE_p95": 0.0,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "z63_A": {
+   "label": "矩阵 D",
+   "px": 9144576,
+   "blue_ratio": 0.6,
+   "L_mean": 63.2,
+   "C_mean": 17.0,
+   "blue_L_mean": 61.3,
+   "blue_C_mean": 26.1,
+   "dE_mean": 2.22,
+   "dE_blue": 3.53,
+   "dE_p95": 4.55,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "z63_B": {
+   "label": "矩阵 KOM_Z9",
+   "px": 9144576,
+   "blue_ratio": 0.6,
+   "L_mean": 63.1,
+   "C_mean": 15.6,
+   "blue_L_mean": 62.6,
+   "blue_C_mean": 23.0,
+   "dE_mean": 2.09,
+   "dE_blue": 5.25,
+   "dE_p95": 4.56,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  }
+ },
+ "Z8_机内三模式": {
+  "z8_sdr": {
+   "label": "SDR 模式",
+   "px": 9585216,
+   "blue_ratio": 0.4,
+   "L_mean": 72.6,
+   "C_mean": 14.8,
+   "blue_L_mean": 54.7,
+   "blue_C_mean": 18.6,
+   "dE_mean": 0.0,
+   "dE_blue": 0.0,
+   "dE_p95": 0.0,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  },
+  "z8_nlog": {
+   "label": "N-Log 模式",
+   "px": 9585216,
+   "blue_ratio": 0.4,
+   "L_mean": 32.4,
+   "C_mean": 14.9,
+   "blue_L_mean": 31.5,
+   "blue_C_mean": 13.5,
+   "dE_mean": 38.79,
+   "dE_blue": 31.35,
+   "dE_p95": 59.26,
+   "B_ge250_pct": 0.0,
+   "any_ge254_pct": 0.0
+  }
+ }
+}

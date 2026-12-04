@@ -1,0 +1,18 @@
+# REDline render (per file)
+REDline.exe --i "E:\BaiduNetdiskDownload\素材对比\Z9\NRAW2NR3D\DSC_9319.R3D" \
+  --o C --outDir C:\redline_linear_tmp --format 1 --res 1 --start 0 --frameCount 1 \
+  --bitDepth 16 --byteOrder 1 --colorSpace 25 --gammaCurve -1
+REDline.exe --i "...\DSC_9319_A.R3D" --o D   ... (same flags)
+REDline.exe --i "...\DSC_9319_B.R3D" --o KZ9 ... (same flags)
+
+# Output: <tag>.000000.tif, 8256x4644, 16-bit, uncompressed, 230,045,348 B
+# sha256:
+DA31E19E1587D37EE2ADB3018ED47C3EA738AD9C35F3620A41F950B75A58161F  C.000000.tif
+2C32831A320CBA7A1A69E244BE2A7D5B0C187C86A6241A540473E61DB0F2C5FB  KZ9.000000.tif
+884E42915AA19830E338909D7DCCB98212774AB8229A0CB0E472EDDB1FB63F01  D.000000.tif
+
+# Exit code: -1073741819 (0xC0000005) after "Batch Job Complete"; TIFF fully written.
+
+# Compare + undo F:
+python -X utf8 undo_f_ab.py
+# (expects the three TIFFs in C:\redline_linear_tmp)

@@ -174,6 +174,14 @@ A：源码可运行（`python3 tools/nev2r3d_gui.py`），但未提供 mac 打�
 - [docs/FULL-GUIDE-zh.md](docs/FULL-GUIDE-zh.md) —— 完整说明、逐版本变更与历史口径
 - [docs/reports/z9-nraw2nr3d-firstframe/](docs/reports/z9-nraw2nr3d-firstframe/) —— Z9 三矩阵首帧对比：
   KOM_Z9 对 Komodo 的 ΔE `4.04 → 2.40` 独立复现（色彩分析补充）
+- [docs/reports/z8-sdr-three-matrix/](docs/reports/z8-sdr-three-matrix/) —— Z8 SDR 三矩阵对照（−1.5 EV 主口径）：
+  路径轴 `0.84`、矩阵 D `1.98`、KOM_Z9 `2.28`，蓝区差异集中在 `3.10`
+- [docs/reports/material-firstframe-inventory/](docs/reports/material-firstframe-inventory/) —— 全素材首帧盘点：
+  文件名与帧头矩阵逐一核对，改后缀逐像素 `0` 差异
+- [docs/reports/ved3894-blue-gradient-four-matrix/](docs/reports/ved3894-blue-gradient-four-matrix/) —— VED3894 蓝渐变图卡
+  四矩阵首帧：相邻 S 档 ΔE<1 占比 `12.5% → 0`，深蓝不再糊成一片
+- [docs/reports/nraw-ref-frame-matrix/](docs/reports/nraw-ref-frame-matrix/) —— N-RAW 帧头矩阵（`0012`）：
+  换矩阵让蓝像素 ΔE 移动 `6.90`，机内 N-Log 比 N-RAW 更蓝
 
 版本记录见 [CHANGELOG.md](CHANGELOG.md)。
 
